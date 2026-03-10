@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cham's Fruit App</title>
+
+    <!-- 
+        IMPORTANT:
+        'defer' ensures the script runs AFTER HTML is parsed.
+        Without defer → document.querySelector may return null and JS breaks.
+    -->
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ===============================
+         INPUT SECTION
+    =============================== -->
+    <section id="inputSection">
+
+        <!-- 
+            Form submission triggers JavaScript event listener.
+            No 'action' attribute because JS handles submission.
+        -->
+        <form>
+
+            <!-- Label linked to input via 'for' + id -->
+            <label for="fruitInput">Enter fruit name</label>
+
+            <!-- 
+                name="fruit" is IMPORTANT.
+                JS accesses it using e.target.fruit.value
+                If name changes → JS will break.
+            -->
+            <input 
+                name="fruit"
+                id="fruitInput"
+                type="text"
+                placeholder="e.g. banana"
+                required
+            >
+
+            <!-- 
+                type="submit" triggers form submit event.
+                JS prevents default page reload.
+                If type="button" → JS won't run on click.
+            -->
+            <button type="submit" value="submit">Submit</button>
+
+        </form>
+    </section>
+
+
+    <!-- ===============================
+         FRUIT DISPLAY SECTION
+    =============================== -->
+    <section id="fruitSection">
+
+        <!-- 
+            Images dynamically appended here by JS.
+            If nothing shows → check this selector in JS: "#fruitSection ul"
+        -->
+        <ul>
+            <!--
+                IMPORTANT:
+                JS now appends <li> elements containing <img> for proper HTML semantics.
+                Old versions appended <img> directly → works in browser but is invalid HTML.
+            -->
+        </ul>
+
+    </section>
+
+
+    <!-- ===============================
+         CALORIE DISPLAY SECTION
+    =============================== -->
+    <section id="nutritionSection">
+
+        <!-- 
+            JS updates textContent here.
+            If calories not visible → check this selector "#nutritionSection p".
+            Optional: can initialize with "Total Calories: 0" for clarity.
+        -->
+        <p>Total Calories: 0</p>
+
+    </section>
+
+
+    <!-- ===============================
+         FOOTER IMAGE
+    =============================== -->
+    <section>
+
+        <!-- Static decorative image -->
+        <!-- 
+            Optional: add alt attribute for accessibility.
+            If alt is missing, some JS methods that rely on alt (old method) would fail.
+        -->
+        <img 
+            id="fruityFooter"
+            src="https://img.freepik.com/premium-photo/different-fruits-isolated-white-background-with-copy-space_88281-2246.jpg?w=1380"
+            alt="Colorful assortment of fruits"
+        >
+
+    </section>
+
+</body>
+</html>

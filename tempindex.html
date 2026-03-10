@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cham's Fruit App</title>
+
+    <!-- 
+        IMPORTANT:
+        'defer' ensures the script runs AFTER HTML is parsed.
+        Without defer → document.querySelector may return null and JS breaks.
+    -->
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ===============================
+         INPUT SECTION
+    =============================== -->
+    <section id="inputSection">
+
+        <!-- 
+            Form submission triggers JavaScript event listener.
+            No 'action' attribute because JS handles submission.
+        -->
+        <form>
+
+            <!-- Label linked to input via 'for' + id -->
+            <label for="fruitInput">Enter fruit name</label>
+
+            <!-- 
+                name="fruit" is IMPORTANT.
+                JS accesses it using e.target.fruit.value
+                If name changes → JS will break.
+            -->
+            <input name="fruit" id="fruitInput" type="text" placeholder="e.g. banana" required>
+            <button type="submit" value="submit">Submit</button>
+
+        </form>
+    </section>
+
+
+    <!-- ===============================
+         FRUIT DISPLAY SECTION
+    =============================== -->
+    <section id="fruitSection">
+        <ul>
+        </ul>
+
+    </section>
+
+
+    <!-- ===============================
+         CALORIE DISPLAY SECTION
+    =============================== -->
+    <section id="nutritionSection">
+
+        <p>Total Calories: 0</p>
+
+    </section>
+
+
+    <section>
+
+        <img 
+            id="fruityFooter"
+            src="https://img.freepik.com/premium-photo/different-fruits-isolated-white-background-with-copy-space_88281-2246.jpg?w=1380"
+            alt="Colorful assortment of fruits"
+        >
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* ===============================
+   BODY
+=============================== */
+body {
+    text-align: center; /* Centers inline content */
+    justify-content: center; /* NOTE: has no effect on normal block flow unless using flexbox */
+    font-family: Verdana, Geneva, Tahoma, sans-serif; /* Fallback font stack */
+    
+    /* Debug tip: if layout looks off, check that justify-content may need 'display: flex' to work */
+}
+
+/* ===============================
+   HEADINGS
+=============================== */
+h1 {
+    color: coral; /* Visual styling, does not affect functionality */
+}
+
+/* ===============================
+   BUTTON
+=============================== */
+#button {
+    background-color: coral; 
+    
+    /* Debug tip: if button click doesn’t work, check HTML type="submit" and ensure ID matches */
+}
+
+/* ===============================
+   FRUIT IMAGES
+=============================== */
+.fruits {
+    margin: 10px; /* Spacing around each fruit */
+    width: 150px; /* Important for consistent layout */
+    height: 100px; /* JS does not care, purely visual */
+    border: solid 2px coral; /* Border around image */
+    padding: 5px; /* Inside spacing */
+    
+    /* Debug tip: if images don’t appear clickable, check cursor & z-index in other CSS */
+}
+
+/* ===============================
+   FOOTER IMAGE
+=============================== */
+#fruityFooter {
+    position: fixed; /* Stays at bottom of screen */
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 300px; /* Prevent it from being too tall */
+    z-index: -1; /* Behind other content */
+    
+    /* Debug tip:
+       - Because z-index is negative, footer will not block clicks, 
+         but any absolutely positioned elements with higher z-index may cover content.
+       - If images seem unclickable near footer, check z-index stacking.
+    */
+}
